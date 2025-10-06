@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🚗 Car Price Prediction 🚙</title>
+  <style>
+    body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-weight: bold;
+    background-color: #ffffff;
+    text-align: center;
+    }
+    .container {
+      width: 380px;
+      margin: 50px auto;
+      background: #f2f1ff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select {
+      width: 90%;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #ef0707;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #ee1224;
+    }
+    .result-box {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚗 Car Price Prediction 🚙</h1>
+  <div class="container">
+    <form action="/predict" method="post">
+      <label>Year of Purchase 👍</label><br>
+      <input type="text" name="year" placeholder="For example: 2014/2015...." required><br>
+
+      <label>Showroom Price ₹ (in lakhs)</label><br>
+      <input type="text" name="showroom_price" placeholder="For example: 3.4(for 3.4 lakhs)" required><br>
+
+      <label>Kilometers Driven 🚘</label><br>
+      <input type="text" name="kms_driven" placeholder="For example: 50000(for 50000 kms)" required><br>
+
+      <label>No. of Owners 👦</label><br>
+      <select name="owners">
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+      </select><br>
+
+      <label>Fuel ⛽</label><br>
+      <select name="fuel">
+        <option value="Petrol">Petrol</option>
+        <option value="Diesel">Diesel</option>
+        <option value="CNG">CNG</option>
+      </select><br>
+
+      <label>Owner Type 👤</label><br>
+      <select name="owner_type">
+        <option value="Dealer">Dealer</option>
+        <option value="Individual">Individual</option>
+      </select><br>
+
+      <label>Transmission Type ⚙️</label><br>
+      <select name="transmission">
+        <option value="Manual">Manual</option>
+        <option value="Automatic">Automatic</option>
+      </select><br>
+
+      <button type="submit">Calculate Selling Price</button>
+    </form>
+
+    {% if predicted_cost %}
+      <div class="result-box">
+        <h3>🚘 Predicted Selling Price: ₹ {{ predicted_cost }} Lakhs</h3>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

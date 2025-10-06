@@ -1,0 +1,9 @@
+numpy
+pandas
+seaborn
+matplotlib
+xgboost
+
+pip install -r requirements.txt ( to install all requirements at a time )
+
+python app.py (to run the code )
